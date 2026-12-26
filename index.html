@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath fill='%23b392ea' d='M0-10C1.2-3 3-1.2 10 0 3 1.2 1.2 3 0 10-1.2 3-3 1.2-10 0-3-1.2-1.2-3 0-10Z'/%3E%3C/svg%3E">
+<title>黒玉なおの歌える曲リスト</title>
+<meta name="description" content="黒玉なおの歌枠で歌える曲の一覧とランキング。曲を押すとリクエスト用の文字をコピーできます。">
+<style>
+:root{--navy:#34314f;--sub:#66647c;--bg:#f3fbf9;--line:#d9ebe8;--mint:#86d6cb;--mint2:#cdeee8;--teal:#187683;--lav:#b392ea;--lav2:#ece4fb;--pur:#6f48bd;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{background:var(--bg);color:var(--navy);font:400 16px/1.65 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;padding-bottom:110px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+.in{max-width:960px;margin:0 auto;padding:0 18px}
+.star{fill:currentColor;flex:none}
+/* 見出し：お店のバナーと同じ、ミントとラベンダーの斜め線・星・点 */
+header{position:relative;overflow:hidden;background:linear-gradient(#e9f8f5,var(--bg));padding:46px 0 40px;text-align:center}
+header>svg{position:absolute;top:0;height:100%;width:330px;pointer-events:none}header>.l{left:0}header>.r{right:0}
+header .in{position:relative}
+.logo{width:min(330px,68vw);height:auto;mix-blend-mode:multiply;display:block;margin:0 auto}
+h1{display:flex;align-items:center;gap:16px;max-width:460px;margin:12px auto 10px;font-size:clamp(20px,5vw,25px);font-weight:700;letter-spacing:.14em;white-space:nowrap}
+h1:before,h1:after{content:"";flex:1;height:2px;border-radius:2px;background:var(--navy);opacity:.75}
+header p{color:var(--sub)}
+.go{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:23px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+.btn.sub{background:#fff;color:var(--navy)}.btn:hover{background:var(--pur);border-color:var(--pur);color:#fff}
+:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+h2{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:700;line-height:1.4}h2 .star{color:var(--mint)}
+/* ランキング */
+.rank{padding-top:10px;padding-bottom:34px}.rank .cap{color:var(--sub);font-size:14px;margin:2px 0 12px}
+.rank ol{list-style:none;padding:0;display:grid;gap:8px}
+.rk{position:relative;overflow:hidden;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 18px 8px 10px;border:1px solid var(--line);border-radius:29px;background:#fff;text-align:left}
+.rk i{position:absolute;inset:0 auto 0 0;border-radius:29px;background:linear-gradient(90deg,var(--mint2),#e2f5f1)}.rk>span{position:relative}
+.rk:hover{border-color:var(--lav)}
+.no{display:grid;place-items:center;width:40px;height:40px;font-weight:700;font-size:18px}.no svg{position:absolute;inset:-3px;width:46px;height:46px;color:var(--mint)}.no b{position:relative}
+.rk.top1 i{background:linear-gradient(90deg,#d9cdf7,var(--lav2))}.rk.top1 .no svg{color:var(--lav)}
+.rk .nm{line-height:1.35}.rk .nm b{font-weight:700;overflow-wrap:anywhere}.rk .nm small{display:block;color:#55536b;font-size:13px}
+.ct{font-weight:700;font-size:22px;white-space:nowrap}.ct small{font-size:13px;margin-left:2px}
+.demo{display:inline-block;background:#fff3c9;border-radius:6px;padding:1px 8px;color:#5c4a00;margin-left:6px}
+/* さがす */
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);padding:11px 0 12px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+#o{width:50px;height:46px;border:1.5px solid #bcdcd7;border-radius:23px;background:#fff;padding:0;font-size:18px;font-weight:700;letter-spacing:1px;color:#a9b8b8}#o:hover{border-color:var(--lav)}#o b{color:var(--pur)}
+input,select{height:46px;border:1.5px solid #bcdcd7;border-radius:23px;background:#fff;padding:0 18px;width:100%}select{width:auto;padding:0 12px}input::placeholder{color:#76748a}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 18px 0;margin:0 -18px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:18px;background:#fff;font-size:14px;font-weight:700}
+.chips button:hover{border-color:var(--mint)}.chips [aria-pressed=true]{background:var(--lav2);border-color:var(--lav);color:var(--pur)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 0;color:var(--sub);font-size:14px;min-height:50px}
+.meta button{border:0;background:none;color:var(--pur);font-weight:700;padding:8px 0}
+.sec{margin-top:16px}.sec h2{margin-bottom:8px}.sec h2 b{font-size:30px;line-height:1;letter-spacing:-.02em}.sec h2 small{font-size:14px;color:var(--sub);font-weight:500;margin-left:auto}
+.sec:nth-child(even) h2 .star{color:var(--lav)}
+.sec ul{list-style:none;padding:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:1px;background-image:none}
+.sec li{box-shadow:0 0 0 1px #e8f3f1;min-width:0}
+.song{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-content:center;width:100%;height:100%;min-height:88px;padding:12px 18px;border:0;background:none;text-align:left}
+.song:hover{background:#f4fbfa}.song>span{grid-column:1}
+/* 押すと、カラオケの歌詞のように左から色が変わる */
+.t{font-size:17px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.t span{background:linear-gradient(90deg,var(--teal),var(--pur) 50%,var(--navy) 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sung .t span{background-position:0 0;transition:background-position .8s linear}
+.a{color:var(--sub);font-size:14px}.g{color:var(--teal);font-size:12.5px;overflow-wrap:anywhere}
+.song .m{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;font-size:13px;color:var(--sub);white-space:nowrap}
+.m b{font-size:17px;font-weight:700;color:var(--navy)}.f{background:var(--lav2);color:var(--pur);font-size:12.5px;font-weight:700;border-radius:12px;padding:1px 10px}
+.none{padding:34px 0 10px;color:var(--sub)}
+/* リストにない曲 */
+#ask{position:relative;overflow:hidden;margin-top:44px;background:#fff;border:1.5px solid var(--mint);border-radius:24px;padding:26px 26px 28px}
+#ask>svg{position:absolute;right:0;top:0;width:190px;height:120px;pointer-events:none}#ask>*{position:relative}#ask>svg{position:absolute}
+#ask p{color:var(--sub);font-size:15px;margin:4px 0 16px;max-width:34em}
+.fl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:end}.fl label{font-size:14px;font-weight:700}.fl input{display:block;margin-top:4px;font-weight:500;font-size:16px}
+.how{list-style:none;padding:0;margin-top:16px;font-size:15px;display:grid;gap:4px}.how b{display:inline-block;min-width:8.2em}.how .tg{display:inline;min-width:0}.how a{color:var(--pur);font-weight:700}
+.by .a{order:-1;color:var(--navy);font-size:15px;font-weight:700}.by .t{font-size:16px}.by .m{grid-row:1/4}
+.snd{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#done{position:fixed;left:50%;bottom:16px;z-index:3;width:min(520px,calc(100% - 24px));transform:translate(-50%,150%);visibility:hidden;transition:transform .25s,visibility .25s;background:var(--navy);color:#fff;border-radius:20px;padding:14px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px #34314f40}
+#done.on{transform:translate(-50%,0);visibility:visible}#done .star{color:var(--mint)}#done b{display:block;font-weight:700;overflow-wrap:anywhere}#done p{font-size:14px;line-height:1.5}
+@media(min-width:701px){.chips{flex-wrap:wrap;overflow:visible}}
+@media(max-width:700px){header{padding:36px 0 30px}header>svg{width:200px;opacity:.6}header>.l{left:-92px}header>.r{right:-92px}header>svg use,header>svg rect{display:none}header p{font-size:14.5px}select{width:104px;padding:0 6px}#o{width:46px}.snd .btn{width:100%}.how{gap:10px}.how b{display:block}.top input{padding:0 14px;font-size:16px}#ask h2{font-size:18px}.demo{margin-left:0}.sec ul{grid-template-columns:1fr}.fl{grid-template-columns:1fr}#ask{padding:22px 18px}#ask>svg{display:none}.btn{padding:0 18px}.song{min-height:80px;padding:11px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="st" viewBox="-10 -10 20 20"><path d="M0-10C1.2-3 3-1.2 10 0 3 1.2 1.2 3 0 10-1.2 3-3 1.2-10 0-3-1.2-1.2-3 0-10Z"/></symbol>
+<linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#a9e3da"/><stop offset="1" stop-color="#d9f3ee"/></linearGradient><linearGradient id="gl" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b79aec"/><stop offset="1" stop-color="#e2d8fa"/></linearGradient>
+<pattern id="dt" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="#a9d9d2"/></pattern>
+</defs></svg>
+<header>
+<svg class="l" viewBox="0 0 330 330" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M112 74 200-14" stroke="url(#gm)" stroke-width="15"/><path d="M150 72 236-14" stroke="#c3aef0" stroke-width="4"/><path d="M-10 330 88 232" stroke="url(#gl)" stroke-width="17"/><path d="M-14 280 46 220" stroke="url(#gm)" stroke-width="10"/><path d="M92 292 146 238" stroke="#b9e6df" stroke-width="3"/><path d="M12 62 38 36H112" stroke="#86d6cb" stroke-width="2"/></g><rect x="46" y="142" width="52" height="39" fill="url(#dt)"/><use href="#st" x="196" y="78" width="34" height="34" fill="#86d6cb"/><use href="#st" x="164" y="126" width="21" height="21" fill="#b392ea"/><use href="#st" x="190" y="246" width="15" height="15" fill="#c3aef0"/></svg>
+<svg class="r" viewBox="0 0 330 330" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M226 62 304-16" stroke="url(#gm)" stroke-width="19"/><path d="M250 94 344 0" stroke="url(#gl)" stroke-width="7"/><path d="M236 342 344 234" stroke="url(#gl)" stroke-width="11"/><path d="M160 306 184 282H242L272 252" stroke="#86d6cb" stroke-width="2"/></g><rect x="122" y="26" width="65" height="26" fill="url(#dt)"/><rect x="230" y="186" width="52" height="39" fill="url(#dt)"/><use href="#st" x="110" y="80" width="34" height="34" fill="#86d6cb"/><use href="#st" x="168" y="122" width="27" height="27" fill="#b392ea"/><use href="#st" x="146" y="168" width="18" height="18" fill="#a9e3da"/></svg>
+<div class="in"><img class="logo" src="logo.png" width="1109" height="449" alt="黒玉なお"><h1>歌える曲リスト</h1><p>曲を押すと、リクエスト用の文字をコピーします。<br>配信のコメント欄に貼ってください。</p><div class="go"><a class="btn" href="#find">曲をさがす</a><a class="btn sub" href="#ask">リストにない曲を頼む</a></div></div>
+</header>
+<section class="in rank" id="rank" hidden><h2><svg class="star" width="22" height="22" aria-hidden="true"><use href="#st"/></svg>よく歌う曲ランキング</h2><p class="cap"><span id="cap"></span></p><ol id="k"></ol></section>
+<div class="bar" id="find"><div class="in"><div class="top"><input id="q" type="search" placeholder="曲名・歌手名" aria-label="曲を探す"><select id="s" aria-label="並べ方"><option value="era">年代順</option><option value="title">曲名順</option><option value="artist">歌手名順</option><option value="many">よく歌う順</option><option value="new">覚えた順</option></select><button id="o" type="button"></button></div><div class="chips" id="c" role="group" aria-label="しぼりこみ"></div></div></div>
+<main class="in"><div class="meta"><span id="n" role="status"></span><button id="r">おまかせで1曲選ぶ</button></div><div id="l"></div>
+<form id="ask"><svg viewBox="0 0 190 120" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M120 56 184-8" stroke="url(#gm)" stroke-width="13"/><path d="M150 66 206 10" stroke="#c3aef0" stroke-width="5"/></g><use href="#st" x="84" y="16" width="24" height="24" fill="#b392ea"/></svg>
+<h2><svg class="star" width="22" height="22" aria-hidden="true"><use href="#st"/></svg>リストにない曲をリクエスト</h2><p>まだ歌えない曲は、練習リストの候補になります。</p><div class="fl"><label>曲名<input id="at" maxlength="60" required autocomplete="off"></label><label>歌手名（なくてもOK）<input id="aa" maxlength="40" autocomplete="off"></label></div><div class="snd"><button class="btn">コメント用にコピー</button><button class="btn sub" type="button" id="xp">Xで送る</button></div><ul class="how"><li><b>配信中</b>コメント欄に貼ってください</li><li><b>配信がないとき</b>「Xで送る」で、<a href="https://x.com/kurotamanao_v" target="_blank" rel="noopener">@kurotamanao_v</a> とハッシュタグ <b class="tg">#なおちゃん歌枠リク</b> が入った投稿画面が開きます</li></ul></form></main>
+<div id="done" role="status"><svg class="star" width="26" height="26" aria-hidden="true"><use href="#st"/></svg><p></p></div>
+<script>
+// 曲の一覧は songs.json。歌枠ツールが自動で書き換える（t 曲名 / a 歌手名 / k・r それぞれの読み / n 歌った回数）
+fetch('songs.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(DATA => {
+const $ = i => document.getElementById(i), esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const norm = t => t.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s・\-]/g, '');
+const on = new Set(), ja = (a, b) => a.localeCompare(b, 'ja', { numeric: true }), ERA = ['70年代以前', '80年代', '90年代', '00年代', '10年代', '20年代'], STAR = '<svg class="star" width="20" height="20" aria-hidden="true"><use href="#st"/></svg>';
+const count = new Map(), same = new Map(); for (const s of DATA.songs) { s.tags.forEach(t => count.set(t, (count.get(t) || 0) + 1)); same.set(norm(s.t), (same.get(norm(s.t)) || 0) + 1); }
+const words = s => 'リクエスト ' + s.t + (same.get(norm(s.t)) > 1 ? ' / ' + s.a : '');   // 同じ名前の曲があるときだけ歌手名も付ける
+const chips = [...(DATA.songs.some(s => s.full) ? ['フルで歌える'] : []), ...[...count].filter(([t]) => !ERA.includes(t)).sort((a, b) => b[1] - a[1]).map(x => x[0])];
+const era = s => s.tags.find(t => ERA.includes(t)) || '', many = (a, b) => b.n - a.n || ja(a.t, b.t), at = s => DATA.songs.indexOf(s);
+const hits = () => { const q = norm($('q').value); return DATA.songs.filter(s => (!q || norm([s.t, s.a, s.k, s.r].join('|')).includes(q)) && [...on].every(t => t === 'フルで歌える' ? s.full : s.tags.includes(t))); };
+const row = s => `<li><button class="song" data-i="${at(s)}"><span class="t"><span>${esc(s.t)}</span></span><span class="a">${esc(s.a)}</span><span class="g">${esc(s.tags.filter(t => !ERA.includes(t)).join('　'))}</span><span class="m">${s.full ? '<span class="f">フルOK</span>' : ''}${s.n ? `<span><b>${s.n}</b>回</span>` : ''}</span></button></li>`;
+function rank() {
+  const L = DATA.songs.filter(s => s.n).sort(many).slice(0, 5); $('rank').hidden = L.length < 3; if (!L.length) return; const rows = DATA.songs.filter(s => s.n);
+  $('cap').innerHTML = `これまでの歌枠で、${rows.length}曲をのべ${rows.reduce((a, s) => a + s.n, 0)}回歌いました`;
+  $('k').innerHTML = L.map(s => `<li><button class="rk${s.n === L[0].n ? ' top1' : ''}" data-i="${at(s)}"><i style="width:${Math.round(s.n / L[0].n * 100)}%"></i><span class="no"><svg class="star" aria-hidden="true"><use href="#st"/></svg><b>${1 + L.filter(x => x.n > s.n).length}</b></span><span class="nm"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span><span class="ct">${s.n}<small>回</small></span></button></li>`).join('');
+}
+// 並べ方ごとの、はじめの向きと呼び名（↑ は小さい・古いほうから）
+const WAY = { era: [0, '古い順', '新しい順'], title: [1, 'あいうえお順', 'あいうえお順の逆'], artist: [1, 'あいうえお順', 'あいうえお順の逆'], many: [0, '少ない順', '多い順'], new: [0, '古い順', '新しい順'] }; let up = 0;
+// 読みの最初の文字から「あ行」などの見出しを決める。英語の名前も読みで入れる。読みがまだ無いものだけ A–Z
+const GYO = ['あ', 'か', 'さ', 'た', 'な', 'は', 'ま', 'や', 'ら', 'わ'], TOP = ['ぁ-おゔ', 'か-ご', 'さ-ぞ', 'た-ど', 'な-の', 'は-ぽ', 'ま-も', 'ゃ-よ', 'ら-ろ', 'ゎ-ん'].map(r => new RegExp('^[' + r + ']'));
+const kana = r => { const i = TOP.findIndex(x => x.test(norm(r))); return i >= 0 ? GYO[i] : /^[a-z]/.test(norm(r)) ? 'A–Z' : ''; };
+function draw() {
+  const L = hits(), by = $('s').value, turn = L => up ? L : L.reverse(); $('o').innerHTML = up ? '<b>↑</b>↓' : '↑<b>↓</b>'; $('o').title = 'いまは' + WAY[by][up ? 1 : 2]; $('o').setAttribute('aria-label', `いまは${WAY[by][up ? 1 : 2]}。押すと${WAY[by][up ? 2 : 1]}`); $('n').textContent = L.length === DATA.songs.length ? `全${L.length}曲` : `${L.length}曲 / 全${DATA.songs.length}曲`; $('r').hidden = !L.length;
+  $('c').innerHTML = chips.map(t => `<button data-t="${esc(t)}" aria-pressed="${on.has(t)}">${esc(t)}</button>`).join('');
+  const sec = (big, rest, M, by = '') => M.length ? `<section class="sec ${by}"><h2>${STAR}<span>${big ? `<b>${big}</b>${rest}` : 'そのほか'}</span><small>${M.length}曲</small></h2><ul>${M.map(row).join('')}</ul></section>` : '';
+  const gyo = (k, sort, by) => [...turn([...GYO, 'A–Z']), ''].map(g => sec(g, GYO.includes(g) ? '行' : '', turn(L.filter(s => kana(k(s)) === g).sort(sort)), by)).join('');
+  const flat = L => `<section class="sec"><ul>${L.map(row).join('')}</ul></section>`;
+  $('l').innerHTML = !L.length ? '<p class="none">リストには見つかりませんでした。下の欄からリクエストできます。</p>' : by === 'new' ? flat(turn([...L])) : by === 'many' ? flat(up ? [...L].sort((a, b) => a.n - b.n || ja(a.t, b.t)) : [...L].sort(many)) : by === 'title' ? gyo(s => s.k, (a, b) => ja(a.k, b.k)) : by === 'artist' ? gyo(s => s.r, (a, b) => ja(a.r, b.r) || ja(a.k, b.k), 'by') :
+    [...turn([...ERA]), ''].map(e => sec(e.slice(0, 2), e.slice(2), L.filter(s => era(s) === e).sort((a, b) => ja(a.r, b.r) || ja(a.k, b.k)))).join('');
+  if (!L.length && !on.size) $('at').value = $('q').value.trim();
+}
+async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } }
+let timer; async function say(t, note) { const ok = await copy(t); $('done').querySelector('p').innerHTML = `<b>${esc(t)}</b>${note || ''}${ok ? 'コピーしました' : 'コピーできませんでした。この文字をコメント欄に書いてください'}`; $('done').classList.add('on'); clearTimeout(timer); timer = setTimeout(() => $('done').classList.remove('on'), ok ? 5000 : 15000); }
+function choose(b) { document.querySelectorAll('.sung').forEach(x => x.classList.remove('sung')); b.classList.add('sung'); return say(words(DATA.songs[b.dataset.i])); }
+$('l').onclick = $('k').onclick = e => { const b = e.target.closest('[data-i]'); if (b) choose(b); };
+$('c').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t, x = $('c').scrollLeft; on.has(t) ? on.delete(t) : on.add(t); draw(); $('c').scrollLeft = x; [...$('c').children].find(c => c.dataset.t === t).focus({ preventScroll: true }); };
+$('r').onclick = () => { const L = $('l').querySelectorAll('.song'), b = L[Math.floor(Math.random() * L.length)]; b.scrollIntoView({ block: 'center' }); choose(b); };
+function typed() { const t = $('at').value.trim(), a = $('aa').value.trim(); return [t, a, DATA.songs.find(s => norm(s.t) === norm(t) && (!a || norm(s.a).includes(norm(a))))]; }
+$('xp').onclick = () => { if (!$('ask').reportValidity()) return; const [t, a, s] = typed(); if (t) window.open('https://x.com/intent/post?text=' + encodeURIComponent(`@kurotamanao_v ${s ? words(s) : `リクエスト ${t}${a ? ' / ' + a : ''}`}\n#なおちゃん歌枠リク`), '_blank', 'noopener'); };
+$('ask').onsubmit = e => {
+  e.preventDefault(); const [t, a, s] = typed(); if (!t) return $('at').focus();
+  say(s ? words(s) : `リクエスト ${t}${a ? ' / ' + a : ''}`, s ? 'この曲はリストにあります。' : '');
+};
+$('q').oninput = draw; $('s').onchange = () => { up = WAY[$('s').value][0]; draw(); }; $('o').onclick = () => { up = up ? 0 : 1; draw(); }; if (!DATA.songs.some(s => s.n)) $('s').querySelector('[value=many]').remove(); rank(); draw();
+}).catch(() => { document.getElementById('l').innerHTML = '<p class="none">曲リストを読み込めませんでした。少し待ってから、開き直してください。</p>'; });
+</script>
+</body>
+</html>
